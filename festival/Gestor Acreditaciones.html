@@ -316,6 +316,9 @@
         <div class="relative"><input id="claveGestor" type="password" required autocomplete="current-password" style="padding-right:48px"><button type="button" id="verClaveGestor" aria-label="Mostrar u ocultar contraseña" class="absolute right-4 top-4 text-indigo-700"><i class="fas fa-eye"></i></button></div>
         <p id="errorLoginGestor" role="alert" class="text-red-700 mt-3 text-sm"></p>
         <button id="btnLoginGestor" class="w-full mt-5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 text-white font-bold py-4 text-lg disabled:opacity-50">Iniciar sesión</button>
+
+        <p id="debugLogin"></p>
+
         <p class="text-center text-gray-400 text-sm mt-6">Acceso exclusivo para personal autorizado</p>
       </form>
     </section>
@@ -1259,7 +1262,7 @@
       e.preventDefault(); const b=document.getElementById('btnLoginGestor'), c=document.getElementById('claveGestor');
       b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin mr-2"></i>Verificando...';errorLogin.textContent='';
       
-
+        document.getElementById('debugLogin').textContent = '';
 
         try {
 
@@ -1289,7 +1292,20 @@
       
       if(r.status!=='success') {errorLogin.textContent=r.mensaje||'Acceso no autorizado';return;}
         tokenGestor=r.token;sessionStorage.setItem('gestorToken',tokenGestor);mostrarGestor(r.vence);
-      } catch(e){errorLogin.textContent='No se pudo conectar. Intentá nuevamente.';}
+      
+    //} catch(e){errorLogin.textContent='No se pudo conectar. Intentá nuevamente.';}
+
+    } catch(e) {
+
+        errorLogin.textContent = 'No se pudo conectar. Intentá nuevamente.';
+
+        document.getElementById('debugLogin').textContent =
+            e.name + ': ' + e.message;
+
+        console.error('Error de login:', e);
+
+    }
+
       finally{c.value='';b.disabled=false;b.textContent='Iniciar sesión';}
     });
     document.getElementById('btnSalirGestor').onclick=async()=>{
