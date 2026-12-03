@@ -1,4 +1,4 @@
-<!-- 01122026_1227 -->
+<!-- 03122026_1056 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -500,7 +500,7 @@
     const SCRIPT_URL = "https://acreditacion.gisjesusmaria.workers.dev"
 
 
-    // ===== CONFIGURACIÓN ANUAL DEL FESTIVAL =====
+
 
     const EDICION_FESTIVAL = 2027;
     const FECHA_INICIO = '2027-01-07';
@@ -552,17 +552,6 @@
             actualizarEstiloBotonesCircuitos();
         }
         })
-
-
-
-        // .catch(() => mostrarToast("Error de conexión", "error"))
-
-
-
-        // .catch(error => {
-        //     console.error("Error en cargarLista:", error);
-        //     mostrarToast("Error de conexión", "error");
-        // })
 
 
         .catch(error => {
@@ -625,9 +614,7 @@
         if (row.circuito1 === "SI") {
         circuitos.push('<span class="badge violeta">Ciudad Festivalera</span>');
         }
-        // if (row.circuito3 === "SI") {
-        // circuitos.push('<span class="badge naranja">Experiencia Jesús María</span>');
-        // }
+
         
 
         const circuitosHtml = circuitos.length > 0 ? circuitos.join(" ") : '<span class="text-gray-400">Ninguno</span>';
@@ -789,14 +776,7 @@
     }
     });
 
-    // document.getElementById("btnCircuito3").addEventListener("click", () => {
-    // filtroCircuito = 'circuito3';
-    // actualizarEstiloBotonesCircuitos();
-    // aplicarFiltros();
-    // if (vistaActual === 'circuito') {
-    // generarInformeCircuito();
-    // }
-    // });
+
 
 
     document.getElementById("btnCircuito7").addEventListener("click", () => {
@@ -807,29 +787,6 @@
     generarInformeCircuito();
     }
     });    
-
-    // function actualizarEstiloBotonesCircuitos() {
-    //     const btnTodos = document.getElementById("btnCircuitoTodos");
-    //     const btnC1 = document.getElementById("btnCircuito1");
-    //     const btnC3 = document.getElementById("btnCircuito3");
-    //     const btnC7 = document.getElementById("btnCircuito7");
-
-    //     btnTodos.classList.remove("scale-110", "ring-4", "ring-white");
-    //     btnC1.classList.remove("scale-110", "ring-4", "ring-white");
-    //     btnC3.classList.remove("scale-110", "ring-4", "ring-white");
-    //     btnC7.classList.remove("scale-110", "ring-4", "ring-white");
-
-    //     if (filtroCircuito === 'todos') {
-    //         btnTodos.classList.add("scale-110", "ring-4", "ring-white");
-    //     } else if (filtroCircuito === 'circuito1') {
-    //         btnC1.classList.add("scale-110", "ring-4", "ring-white");
-    //     } else if (filtroCircuito === 'circuito3') {
-    //         btnC3.classList.add("scale-110", "ring-4", "ring-white");
-    //     } else if (filtroCircuito === 'circuito7') {
-    //         btnC7.classList.add("scale-110", "ring-4", "ring-white");
-    //     }
-    // }
-
 
 
     function actualizarEstiloBotonesCircuitos() {
@@ -861,7 +818,7 @@
     let filtroCircuito = 'todos'; 
 
 
-    // ===== CALENDARIO DE FECHA DE VISITA =====
+
 
     function obtenerFechaActual() {
 
@@ -933,12 +890,6 @@
     );
 
 
-    // document.getElementById("filtroDni").addEventListener("input", function(e) {
-    // let valor = e.target.value.replace(/\D/g, ""); 
-    // if (valor.length > 2) valor = valor.slice(0,2) + "-" + valor.slice(2);
-    // if (valor.length > 11) valor = valor.slice(0,11) + "-" + valor.slice(11,12);
-    // e.target.value = valor.toUpperCase();
-    // });
 
 
     function aplicarFiltros() {
@@ -950,7 +901,6 @@
     const filtrados = datosOriginales.filter(row => {
         const matchNombre = !nombre || row.nombre.toLowerCase().includes(nombre);
 
-        //const matchDni = !dni || row.dni === dni;
         const matchDni = !dni || String(row.dni || '').includes(dni);
 
         const matchFecha = !fechaInput || formatoFecha(row.fechaVisita) === fechaInput;
@@ -1007,7 +957,6 @@
     document.getElementById("filtroNombre").value = "";
     document.getElementById("filtroDni").value = "";
     
-    //document.getElementById("filtroFecha").value = "";
     calendarioFiltroFecha.clear();
     
     document.getElementById("filtroDominio").value = "";
@@ -1136,11 +1085,7 @@
     const vistaCircuito = document.getElementById("vistaCircuito");
     const btnVolverTabla = document.getElementById("btnVolverTabla");
 
-    // const ordenCircuitos = [    
-    //     { key: "circuito7", nombre: "Espacio Jesús María", clase: "verde" },    
-    //     { key: "circuito1", nombre: "Ciudad Festivalera", clase: "violeta" },
-    //     { key: "circuito3", nombre: "Experiencia Jesús María", clase: "naranja" },
-    // ];
+
 
 
     const ordenCircuitos = [
@@ -1258,13 +1203,11 @@
     btnVerTodas.addEventListener("click", volverATablaSiempre);
 
 
-    // ===== DESACTIVAR AUTOCOMPLETADO =====
 
     document.querySelectorAll('input').forEach(input => {
         input.setAttribute('autocomplete', 'off');
     });
 
-    // ===== SESIÓN DEL GESTOR =====
     function escGestor(v) { return String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     let tokenGestor=sessionStorage.getItem('gestorToken') || '';
     let venceGestor=0;
@@ -1272,10 +1215,29 @@
     const panelGestor=document.getElementById('panelGestor');
     const errorLogin=document.getElementById('errorLoginGestor');
     document.getElementById('edicionLogin').textContent=EDICION_FESTIVAL;
+
+
+
+
     async function gestorPost(data) {
-      const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),cache:'no-store'});
-      if(!r.ok) throw new Error('Error de conexión'); return r.json();
+
+        const r = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=UTF-8'
+            },
+            body: JSON.stringify(data),
+            cache: 'no-store',
+            signal: AbortSignal.timeout(20000)
+        });
+
+        if (!r.ok) throw new Error('Error de conexión');
+
+        return r.json();
     }
+
+
+
     function ocultarGestor(mensaje='') {
       tokenGestor=''; venceGestor=0; sessionStorage.removeItem('gestorToken');
       panelGestor.hidden=true; loginGestor.hidden=false; datosOriginales=[];
@@ -1296,8 +1258,36 @@
     document.getElementById('formLoginGestor').addEventListener('submit',async e=>{
       e.preventDefault(); const b=document.getElementById('btnLoginGestor'), c=document.getElementById('claveGestor');
       b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin mr-2"></i>Verificando...';errorLogin.textContent='';
-      try {const r=await gestorPost({action:'loginGestor',usuario:'gestor',clave:c.value});
-        if(r.status!=='success') {errorLogin.textContent=r.mensaje||'Acceso no autorizado';return;}
+      
+
+
+        try {
+
+            const tokenAnterior = tokenGestor || sessionStorage.getItem('gestorToken');
+
+            tokenGestor = '';
+            venceGestor = 0;
+            sessionStorage.removeItem('gestorToken');
+
+            if (tokenAnterior) {
+                try {
+                    await gestorPost({
+                        action: 'logoutGestor',
+                        token: tokenAnterior
+                    });
+                } catch (error) {
+                    console.warn('No se pudo cerrar la sesión anterior:', error);
+                }
+            }
+
+            const r = await gestorPost({
+                action: 'loginGestor',
+                usuario: 'gestor',
+                clave: c.value
+            });
+
+      
+      if(r.status!=='success') {errorLogin.textContent=r.mensaje||'Acceso no autorizado';return;}
         tokenGestor=r.token;sessionStorage.setItem('gestorToken',tokenGestor);mostrarGestor(r.vence);
       } catch(e){errorLogin.textContent='No se pudo conectar. Intentá nuevamente.';}
       finally{c.value='';b.disabled=false;b.textContent='Iniciar sesión';}
@@ -1307,7 +1297,41 @@
       try {const r=await gestorPost({action:'logoutGestor',token});if(r.status!=='success' && r.code!=='AUTH_REQUIRED') throw new Error();}catch(e){errorLogin.textContent='Sesión cerrada en este navegador. No se pudo confirmar la revocación en el servidor.';}
     };
     setInterval(()=>{if(tokenGestor && venceGestor && Date.now()>=venceGestor) ocultarGestor('La sesión venció. Ingresá nuevamente.');},1000);
-    (async()=>{if(tokenGestor){try{const r=await gestorPeticion('validarSesionGestor');if(r.status==='success') mostrarGestor(r.vence);else ocultarGestor();}catch(e){ocultarGestor('Ingresá nuevamente.');}}})();
+
+
+    (async () => {
+
+        if (!tokenGestor) return;
+
+        const b = document.getElementById('btnLoginGestor');
+
+        b.disabled = true;
+        b.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Recuperando sesión...';
+
+        try {
+
+            const r = await gestorPeticion('validarSesionGestor');
+
+            if (r.status === 'success') {
+                mostrarGestor(r.vence);
+            } else {
+                ocultarGestor();
+            }
+
+        } catch (e) {
+
+            ocultarGestor('Ingresá nuevamente.');
+
+        } finally {
+
+            b.disabled = false;
+            b.textContent = 'Iniciar sesión';
+
+        }
+
+    })();
+
+
   </script>
 </body>
 </html>
