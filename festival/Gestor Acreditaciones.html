@@ -1,0 +1,1313 @@
+<!-- 01122026_1227 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Acreditaciones</title>
+  <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+
+  <style>
+
+    .toast {
+    visibility: hidden;
+    min-width: 380px;
+    background-color: #1f2937;
+    color: #fff;
+    text-align: center;
+    border-radius: 20px;
+    padding: 28px 32px;          
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    font-size: 28px;             
+    font-weight: normal;      
+    letter-spacing: 0.5px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    opacity: 0;
+    transition: all 0.5s ease;
+    }
+
+    .toast.show { 
+    visibility: visible; 
+    opacity: 1; 
+    bottom: 80px;                
+    }
+
+    
+    .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+    .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+    #modalOverlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+    }
+
+
+    #modalConfirm {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: white;
+      padding: 48px 32px;
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      max-width: 500px;
+      width: 92%;
+      text-align: center;
+      animation: modalPop 0.4s ease forwards;
+      z-index: 2001;
+    }
+
+    #modalTitle.activar { color: #059669; }
+    #modalTitle.desactivar { color: #dc2626; }
+
+
+    @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+    @keyframes modalPop { to {transform: translate(-50%, -50%) scale(1)} }
+
+
+
+    .badge {
+        display: inline-block;
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 10px 16px;
+        border-radius: 14px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        margin: 0;
+        text-align: center;
+        min-width: 180px;
+    }
+
+    .badge.grandeant {
+        font-size: 38px !important;
+        font-weight: 700 !important;
+        padding: 24px 44px !important;
+        border-radius: 22px !important;
+        box-shadow: 0 14px 36px rgba(0,0,0,0.5) !important;
+        letter-spacing: 0.8px;
+    }
+
+
+    .badge.grande {
+        font-size: 25px !important;        
+        font-weight: 700 !important;
+        padding: 22px 40px !important;     
+        border-radius: 20px !important;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.5) !important;
+        letter-spacing: 0.8px;
+    }    
+
+    .badge.violeta   { background: linear-gradient(135deg, #9333ea, #a855f7); }
+    .badge.naranja   { background: linear-gradient(135deg, #f97316, #fb923c); }
+    .badge.marron    { background: linear-gradient(135deg, #92400e, #b45309); }
+    .badge.verde     { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .badge.rojo      { background: linear-gradient(135deg, #dc2626, #ef4444); }  
+
+    .badge.azul { background: linear-gradient(135deg, #3b82f6, #60a5fa); }  
+
+    .badge.filter-badge {
+    min-width: auto;  
+    font-size: 14px;  
+    padding: 8px 12px;  
+    border-radius: 12px;
+    }    
+
+
+    
+    @media (min-width: 1280px) {
+    #tablaBody td, #tablaBody th {
+        font-size: 1.25rem !important; 
+    }
+    thead th {
+        font-size: 1.1rem !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+    }    
+
+
+    table {
+    table-layout: fixed;
+    width: 100%;
+    }
+    thead th:nth-child(1)  { width: 4%; }
+    thead th:nth-child(2)  { width: 13%; }
+    thead th:nth-child(3)  { width: 10%; }
+    thead th:nth-child(4)  { width: 8%; }
+    thead th:nth-child(5)  { width: 8%; }
+    thead th:nth-child(6)  { width: 7%; }
+    thead th:nth-child(7)  { width: 6%; }
+    thead th:nth-child(8)  { width: 20%; }
+    thead th:nth-child(9)  { width: 12%; }
+    thead th:nth-child(10) { width: 9%; }
+    thead th:nth-child(11) { width: 8%; }
+    thead th:nth-child(12) { width: 10%; }
+
+
+
+
+    /* ===== CALENDARIO DEL FESTIVAL ===== */
+
+    .flatpickr-calendar {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.22);
+        padding-bottom: 10px;
+        overflow: hidden;
+        max-width: calc(100vw - 16px);
+        z-index: 9999;
+    }
+
+    .flatpickr-months {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 12px 0;
+    }
+
+    .flatpickr-current-month {
+        color: white;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .flatpickr-current-month input.cur-year {
+        color: white;
+        font-weight: 700;
+        pointer-events: none;
+    }
+
+    .flatpickr-current-month .numInputWrapper span,
+    .flatpickr-prev-month,
+    .flatpickr-next-month {
+        display: none !important;
+    }
+
+    .flatpickr-weekdays {
+        margin-top: 8px;
+    }
+
+    .flatpickr-weekday {
+        color: #667eea !important;
+        font-weight: 700;
+    }
+
+    .flatpickr-day {
+        font-size: 16px;
+        font-weight: 600;
+        height: 39px;
+        line-height: 39px;
+        border-radius: 10px;
+    }
+
+    .flatpickr-day.selected,
+    .flatpickr-day.selected:hover {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+    }
+
+    .flatpickr-day:hover {
+        background: #eef0ff;
+        border-color: #eef0ff;
+    }
+
+    .flatpickr-day.flatpickr-disabled,
+    .flatpickr-day.flatpickr-disabled:hover {
+        color: #ccc;
+        background: transparent;
+        border-color: transparent;
+    }
+
+    .flatpickr-day.prevMonthDay,
+    .flatpickr-day.nextMonthDay {
+        visibility: hidden;
+    }
+
+    .flatpickr-input[readonly] {
+        background: white;
+        cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+
+        .flatpickr-calendar {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            right: auto !important;
+            transform: translate(-50%, -50%);
+            z-index: 99999 !important;
+            box-shadow: 0 0 0 100vmax rgba(0,0,0,0.45),
+                        0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .flatpickr-calendar::before,
+        .flatpickr-calendar::after {
+            display: none;
+        }
+
+        .flatpickr-day {
+            font-size: 17px;
+        }
+    }
+
+
+    [hidden] { display:none !important; }
+    #loginGestor { min-height:100vh; display:grid; place-items:center; padding:24px; }
+    .login-card { width:min(100%,440px); background:white; border-radius:28px; padding:32px; box-shadow:0 20px 60px #4338ca25; }
+    .login-card input { width:100%; border:1px solid #c7d2fe; border-radius:12px; padding:13px; font-size:16px; }
+    .login-card input:focus { outline:2px solid #818cf8; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-purple-50 min-h-screen">
+
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle mr-3"></i>
+    <span id="toastMessage">Procesando...</span>
+  </div>
+
+
+  <div id="modalOverlay"></div>
+  <div id="modalConfirm" style="display:none;">
+    <h3 class="text-4xl font-extrabold text-gray-800 mb-6" id="modalTitle">
+      ¿Confirmar acción?
+    </h3>
+    <p class="text-2xl text-gray-700 mb-10 leading-relaxed text-center px-4" id="modalText">
+      Cargando...
+    </p>
+    <div class="flex justify-center gap-8">
+      <button id="btnSi" class="px-10 py-5 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-normal text-3xl rounded-2xl shadow-2xl transform hover:scale-110 transition duration-200">
+        Sí, confirmar
+      </button>
+      <button id="btnNo" class="px-10 py-5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-normal text-3xl rounded-2xl shadow-2xl transform hover:scale-110 transition duration-200">
+        No, cancelar
+      </button>
+    </div>
+  </div>
+
+    <section id="loginGestor">
+      <form id="formLoginGestor" class="login-card">
+        <img class="h-20 mx-auto mb-6 object-contain" alt="Municipalidad de Jesús María" src="https://raw.githubusercontent.com/gisjesusmaria/web/refs/heads/main/Logos/Logo01ConFondoWide.png">
+        <div class="text-center text-indigo-700 text-3xl mb-3"><i class="fas fa-lock"></i></div>
+        <h1 class="text-center text-3xl font-black text-indigo-800">Panel de Secretaria</h1>
+        <p class="text-center text-gray-500 mt-2 mb-7">Gestión de acreditaciones · <span id="edicionLogin"></span></p>
+        <label for="usuarioGestor" class="block font-bold text-gray-700 mb-2">Usuario</label>
+        <input id="usuarioGestor" value="gestor" readonly autocomplete="username">
+        <label for="claveGestor" class="block font-bold text-gray-700 mt-5 mb-2">Contraseña</label>
+        <div class="relative"><input id="claveGestor" type="password" required autocomplete="current-password" style="padding-right:48px"><button type="button" id="verClaveGestor" aria-label="Mostrar u ocultar contraseña" class="absolute right-4 top-4 text-indigo-700"><i class="fas fa-eye"></i></button></div>
+        <p id="errorLoginGestor" role="alert" class="text-red-700 mt-3 text-sm"></p>
+        <button id="btnLoginGestor" class="w-full mt-5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 text-white font-bold py-4 text-lg disabled:opacity-50">Iniciar sesión</button>
+        <p class="text-center text-gray-400 text-sm mt-6">Acceso exclusivo para personal autorizado</p>
+      </form>
+    </section>
+    <div id="panelGestor" hidden class="w-full px-4 pt-8 pb-12">
+      <div class="flex justify-end mb-4"><button id="btnSalirGestor" class="rounded-xl bg-indigo-700 text-white px-5 py-3 font-bold"><i class="fas fa-sign-out-alt mr-2"></i>Cerrar sesión</button></div>
+    <div class="text-center mb-12">
+        <div class="flex items-center justify-center gap-8 flex-wrap">
+            <img src="https://raw.githubusercontent.com/gisjesusmaria/web/refs/heads/main/Logos/Logo01ConFondoWide.png" 
+                alt="Municipalidad de Jesús María" 
+                class="h-20 md:h-28 lg:h-32 object-contain drop-shadow-xl">
+            
+            <div class="text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-indigo-800 leading-tight">
+                Panel de Secretaria
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mt-2 font-medium">
+                Gestión de Acreditaciones • Festival de Doma y Folklore <span id="edicionFestival"></span>
+            </p>
+            </div>
+        </div>
+    </div>    
+
+
+    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 border-b-4 border-indigo-600">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto">
+        
+        <div>
+        <label class="block text-lg md:text-xl font-extrabold text-indigo-800 mb-2 tracking-tight">Filtrar por Nombre</label>
+        <input type="text" id="filtroNombre" placeholder="Ej: Juan Pérez" class="w-full px-4 py-3 rounded-xl border border-indigo-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-200 outline-none transition text-lg">
+        </div>
+
+        <div>
+        <label class="block text-lg md:text-xl font-extrabold text-indigo-800 mb-2 tracking-tight">Filtrar por DNI</label>
+        <input type="text"
+            id="filtroDni"
+            placeholder="Ingrese DNI"
+            autocomplete="off"
+            maxlength="8"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,8)"
+            class="w-full px-4 py-3 rounded-xl border border-indigo-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-200 outline-none transition text-lg font-mono">
+        </div>
+
+        <div>
+        <label class="block text-lg md:text-xl font-extrabold text-indigo-800 mb-2 tracking-tight">Fecha de Visita</label>
+        <input type="date" id="filtroFecha" class="w-full px-4 py-3 rounded-xl border border-indigo-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-200 outline-none transition text-lg">
+        </div>
+
+        
+        <div>
+        <div class="flex flex-wrap gap-4">
+            <div class="flex-1 min-w-[180px]">
+            <label class="block text-lg md:text-xl font-extrabold text-indigo-800 mb-2 tracking-tight">Filtrar por Dominio Principal</label>
+            <input type="text" id="filtroDominio" placeholder="Ej: ABC123" class="w-full px-4 py-3 rounded-xl border border-indigo-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-200 outline-none transition text-lg uppercase">
+            </div>
+
+            <div class="flex-1 min-w-[280px]">
+            <label class="block text-lg md:text-xl font-extrabold text-indigo-800 mb-2 tracking-tight">Filtrar por Circuitos</label>
+            <div class="flex flex-wrap gap-2">
+                <button id="btnCircuitoTodos" class="badge azul filter-badge">Todos</button>
+                <button id="btnCircuito7" class="badge verde filter-badge">Espacio Jesús María</button>
+                <button id="btnCircuito1" class="badge violeta filter-badge">Ciudad Festivalera</button>
+                <!-- <button id="btnCircuito3" class="badge naranja filter-badge">Experiencia Jesús María</button> -->
+            </div>
+            </div>
+        </div>
+        </div>
+
+    </div>
+
+    <div class="flex flex-col items-center mt-6 gap-6">
+        <button id="btnLimpiarFiltros" class="px-8 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl shadow-lg transition transform hover:scale-105">
+            Limpiar Filtros
+        </button>
+
+        <div class="flex flex-col items-center gap-4">
+
+            <div class="text-center">
+                <span class="text-xl md:text-2xl font-medium text-gray-700">Mostrando:</span>
+                <span id="resultadoCount" class="font-bold text-4xl md:text-5xl text-indigo-700 mx-3">0</span>
+                <span class="text-xl md:text-2xl font-medium text-gray-700">de <span class="font-bold text-indigo-700 text-4xl md:text-5xl" id="totalGeneral">0</span> acreditaciones</span>
+            </div>            
+
+            <div class="flex gap-6 md:gap-10 flex-wrap justify-center">
+                <button id="btnVerActivas" class="px-7 py-3 rounded-xl font-bold text-lg transition shadow-lg transform hover:scale-105 bg-emerald-600 text-white ring-4 ring-emerald-300">
+                    Ver Activas
+                </button>
+                <button id="btnVerInactivas" class="px-7 py-3 rounded-xl font-bold text-lg transition shadow-lg transform hover:scale-105 bg-gray-500 text-white hover:bg-gray-600">
+                    Ver Inactivas
+                </button>
+                <button id="btnVerTodas" class="px-7 py-3 rounded-xl font-bold text-lg transition shadow-lg transform hover:scale-105 bg-indigo-600 text-white hover:bg-indigo-700">
+                    Ver Todas
+                </button>
+                <button id="btnVerPorCircuito" class="px-8 py-4 rounded-2xl font-bold text-xl transition-all duration-300 shadow-2xl transform hover:scale-110 bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 ring-4 ring-purple-300">
+                    Ver por fecha y circuito
+                </button>
+            </div>   
+
+        </div>
+    </div>    
+
+
+
+    </div>
+
+
+
+
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-purple-700 p-8 text-white">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+            <button id="btnRecargar" class="bg-white/25 hover:bg-white/40 backdrop-blur-md text-white px-12 py-6 rounded-3xl flex items-center gap-5 text-2xl md:text-3xl font-medium transition-all duration-300 transform hover:scale-110 shadow-2xl">
+                <i class="fas fa-sync-alt text-3xl md:text-4xl" id="spinner"></i>
+                Actualizar lista
+            </button>            
+        
+            <div class="text-2xl md:text-3xl font-medium tracking-tight">
+                Total filtradas: 
+                <span id="totalCount" class="text-5xl md:text-6xl font-bold text-white drop-shadow-2xl">0</span> 
+                <span class="text-white/70 mx-3">|</span>
+                Activas: 
+                <span id="activasCount" class="text-5xl md:text-6xl font-bold text-green-300 drop-shadow-2xl">0</span>
+            </div>            
+
+        </div>
+      </div>
+
+
+     
+
+        <div class="w-full overflow-x-auto rounded-2xl shadow-2xl border border-gray-200 bg-white">
+        <table class="w-full table-auto">
+            <thead class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white">
+            <tr>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">ID</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Nombre</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">DNI</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Cargo</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Institución</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Localidad</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Dominio</th>
+                <th class="px-4 py-6 text-center text-sm font-bold uppercase">Acompañantes</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Dominios Adicionales</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Circuitos</th>
+                <th class="px-4 py-6 text-left text-sm font-bold uppercase">Fecha de visita</th>
+                <th class="px-4 py-6 text-center text-sm font-bold uppercase">Estado</th>
+                <th class="px-4 py-6 text-center text-sm font-bold uppercase">Acción</th>
+            </tr>
+            </thead>
+            <tbody id="tablaBody" class="divide-y divide-gray-200">
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+
+    <div id="vistaCircuito" class="hidden mt-12 mx-auto max-w-5xl">
+        <div class="bg-white rounded-3xl shadow-2xl p-10">
+            <h2 class="text-4xl md:text-5xl font-black text-center text-indigo-800 mb-10">
+                Informe por Fecha y Circuito
+                <p class="text-xl font-normal text-gray-600 mt-3">Solo acreditaciones activas</p>
+            </h2>
+            <div id="contenidoInforme" class="space-y-12">
+            </div>
+            <div class="text-center mt-12">
+                <button id="btnVolverTabla" class="px-10 py-4 bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 text-white font-bold text-2xl rounded-2xl shadow-2xl transform hover:scale-110 transition">
+                    ← Volver a la tabla
+                </button>
+            </div>
+        </div>
+    </div>    
+
+
+
+  </div>
+
+  <script>
+
+    const SCRIPT_URL = "https://acreditacion.gisjesusmaria.workers.dev"
+
+
+    // ===== CONFIGURACIÓN ANUAL DEL FESTIVAL =====
+
+    const EDICION_FESTIVAL = 2027;
+    const FECHA_INICIO = '2027-01-07';
+    const FECHA_FIN = '2027-01-17';
+
+    document.getElementById('edicionFestival').textContent = EDICION_FESTIVAL;
+
+
+
+    function mostrarToast(mensaje, tipo = "success") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = mensaje;
+      toast.className = `toast show ${tipo}`;
+      setTimeout(() => toast.classList.remove("show"), 4500);
+    }
+
+    function mostrarModal(titulo, texto, callbackSi) {
+      document.getElementById("modalTitle").textContent = titulo;
+      document.getElementById("modalText").textContent = texto;
+      document.getElementById("modalOverlay").style.display = "block";
+      document.getElementById("modalConfirm").style.display = "block";
+
+      const cerrar = () => {
+        document.getElementById("modalOverlay").style.display = "none";
+        document.getElementById("modalConfirm").style.display = "none";
+        document.getElementById("btnSi").onclick = null;
+        document.getElementById("btnNo").onclick = null;
+        document.getElementById("modalOverlay").onclick = null;
+      };
+
+      document.getElementById("btnSi").onclick = () => { cerrar(); callbackSi(); };
+      document.getElementById("btnNo").onclick = cerrar;
+      document.getElementById("modalOverlay").onclick = cerrar;
+    }
+
+    function cargarLista() {
+      document.getElementById("spinner").classList.add("fa-spin");
+      gestorPeticion("listar")
+
+    
+        
+        .then(res => {
+        if (res.status === "success") {
+
+            datosOriginales = ordenarPorFechaVisita(res.data);
+
+            document.getElementById("totalGeneral").textContent = datosOriginales.length;
+            aplicarFiltros(); 
+            actualizarEstiloBotonesCircuitos();
+        }
+        })
+
+
+
+        // .catch(() => mostrarToast("Error de conexión", "error"))
+
+
+
+        // .catch(error => {
+        //     console.error("Error en cargarLista:", error);
+        //     mostrarToast("Error de conexión", "error");
+        // })
+
+
+        .catch(error => {
+
+            if (
+                error.message === "Sesión finalizada" ||
+                error.message === "Sesión vencida" ||
+                error.message === "Sin sesión"
+            ) {
+                return;
+            }
+
+            console.error("Error en cargarLista:", error);
+            mostrarToast("Error de conexión", "error");
+
+        })
+
+
+        
+        .finally(() => document.getElementById("spinner").classList.remove("fa-spin"));
+    }
+
+
+    function generarAcompanantesHtml(row) {
+        let html = '';
+        
+        if (row.acomp1Nombre && row.acomp1Nombre.trim() !== '') {
+            html += `<div class="text-lg text-gray-700 mt-1">${escGestor(row.acomp1Nombre)} | ${escGestor(row.acomp1Cargo || 'Sin cargo')}</div>`;
+        }
+        
+        if (row.acomp2Nombre && row.acomp2Nombre.trim() !== '') {
+            html += `<div class="text-lg text-gray-700 mt-1">${escGestor(row.acomp2Nombre)} | ${escGestor(row.acomp2Cargo || 'Sin cargo')}</div>`;
+        }
+        
+        if (row.acomp3Nombre && row.acomp3Nombre.trim() !== '') {
+            html += `<div class="text-lg text-gray-700 mt-1">${escGestor(row.acomp3Nombre)} | ${escGestor(row.acomp3Cargo || 'Sin cargo')}</div>`;
+        }
+        
+        if (html === '') {
+            html = '<span class="text-gray-400">-</span>';
+        }
+        
+        return html;
+    }
+
+
+    function renderTabla(data) {
+    const tbody = document.getElementById("tablaBody");
+    tbody.innerHTML = "";
+    let activas = 0;
+
+    data.forEach(row => {
+        if (row.activo) activas++;
+
+        const circuitos = [];
+
+        if (row.circuito7 === "SI") {
+        circuitos.push('<span class="badge verde">Espacio Jesús María</span>');
+        }
+        if (row.circuito1 === "SI") {
+        circuitos.push('<span class="badge violeta">Ciudad Festivalera</span>');
+        }
+        // if (row.circuito3 === "SI") {
+        // circuitos.push('<span class="badge naranja">Experiencia Jesús María</span>');
+        // }
+        
+
+        const circuitosHtml = circuitos.length > 0 ? circuitos.join(" ") : '<span class="text-gray-400">Ninguno</span>';
+
+
+        const extras = [row.dominioAdicional1, row.dominioAdicional2, row.dominioAdicional3]
+        .filter(d => d && d.trim() !== "")
+        .map(escGestor).join(" | ");
+        const dominiosExtraHtml = extras || '<span class="text-gray-400">-</span>';
+
+        const tr = document.createElement("tr");
+
+        tr.className = "hover:bg-indigo-50/70 transition duration-200 text-xl bg-white";
+
+        const boton = row.activo
+        ? `<button data-accion="desactivar" 
+            class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg transform hover:scale-105 transition">
+            <i class="fas fa-ban mr-2"></i>Desactivar
+            </button>`
+        : `<button data-accion="activar" 
+            class="bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg transform hover:scale-105 transition">
+            <i class="fas fa-check-circle mr-2"></i>Activar
+            </button>`;
+
+
+
+        tr.innerHTML = `
+        <td class="px-6 py-5 font-mono text-indigo-700 font-bold text-xl">${escGestor(row.id)}</td>
+        
+        <td class="px-6 py-5 font-semibold text-gray-800 text-xl">
+            ${escGestor(row.nombre)}
+            <div class="text-lg text-gray-700 mt-1">
+                ${row.telefono ? `Teléfono: ${escGestor(row.telefono)}` : ''}
+                <br>
+                ${row.email ? `Mail: ${escGestor(row.email)}` : ''}
+                ${row.fechaRegistro ? `<div class="mt-1">Fecha de registro:<br>${escGestor(row.fechaRegistro)}</div>` : ''}
+            </div>
+        </td>
+
+
+        <td class="px-6 py-5 font-mono text-gray-600">${escGestor(row.dni)}</td>
+        <td class="px-6 py-5 font-semibold text-gray-800">${escGestor(row.cargo)}</td>
+        <td class="px-6 py-5 font-semibold text-gray-800">${escGestor(row.institucion)}</td>
+        <td class="px-6 py-5 font-semibold text-gray-800">${escGestor(row.localidad)}</td>          
+        <td class="px-6 py-5">${escGestor(row.dominio || '-')}</td>
+        <td class="px-6 py-5">
+            ${generarAcompanantesHtml(row)}
+        </td>
+        <td class="px-6 py-5 text-gray-700">${dominiosExtraHtml}</td>
+        <td class="px-6 py-5"><div class="flex gap-3 flex-wrap items-center">${circuitosHtml}</div></td>
+        
+        <td class="px-6 py-5 font-bold" style="font-size: 21px !important;">
+            ${escGestor(row.fechaVisita)}
+        </td>
+
+        <td class="px-6 py-5 text-center">
+            <span class="px-7 py-3 rounded-full text-lg font-bold ${row.activo ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+            ${row.activo ? 'ACTIVA' : 'INACTIVA'}
+            </span>
+        </td>
+            <td class="px-8 py-6 text-center space-y-3">
+                ${boton}
+                
+                ${row.activo ? `
+                <div class="flex flex-col gap-3 mt-3">
+                    <!-- Botón WhatsApp -->
+                    ${row.telefono && row.telefono.trim() !== "" ? 
+                    `<button data-accion="whatsapp" 
+                            class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-bold shadow-lg transform hover:scale-105 transition flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i> Enviar por WhatsApp
+                    </button>` 
+                    : `<button disabled class="bg-gray-400 text-gray-700 px-5 py-3 rounded-xl cursor-not-allowed opacity-60">
+                        Sin WhatsApp
+                        </button>`}
+                    
+                    <!-- Botón Email -->
+                    ${row.email && row.email.trim() !== "" ? 
+                    `<button data-accion="email" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold shadow-lg transform hover:scale-105 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope text-xl"></i> Enviar por Email
+                    </button>` 
+                    : `<button disabled class="bg-gray-400 text-gray-700 px-5 py-3 rounded-xl cursor-not-allowed opacity-60">
+                        Sin Email
+                        </button>`}
+                </div>
+                ` : ''}
+            </td>
+        `;
+
+
+        tr.querySelectorAll('[data-accion]').forEach(b => b.addEventListener('click', () => {
+            const a=b.dataset.accion;
+            if(a==='email') enviarPorEmail(row.id,row.email,row.nombre);
+            else if(a==='whatsapp') enviarPorWhatsApp(row.id,row.nombre,row.telefono);
+            else preguntarCambio(row.id,a==='activar',row.nombre,row.fechaVisita);
+        }));
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById("totalCount").textContent = data.length;
+    document.getElementById("activasCount").textContent = activas;
+
+    document.getElementById("resultadoCount").textContent = data.length;
+    }
+
+
+
+    function preguntarCambio(id, activar, nombre, fecha) {
+      const accion = activar ? "activar" : "desactivar";
+      const titulo = activar ? "¿Activar acreditación?" : "¿Desactivar acreditación?";
+      const texto = `${nombre}\nFecha de visita: ${fecha}`;
+
+      const tituloEl = document.getElementById("modalTitle");
+      tituloEl.textContent = titulo;
+      tituloEl.className = `text-4xl font-extrabold mb-6 ${activar ? 'text-emerald-700' : 'text-red-700'}`;
+
+      mostrarModal(titulo, texto, () => cambiarEstado(id, activar));
+    }
+
+    function cambiarEstado(id, activar) {
+      mostrarToast("Procesando...", "success");
+
+      gestorPeticion(activar ? 'activar' : 'desactivar', {id})
+        .then(res => {
+
+        if (res.status === "success") {
+            if (activar) {
+                mostrarToast("¡Acreditación activada correctamente!", "success");
+            } else {
+                mostrarToast("¡Acreditación desactivada correctamente!", "error");
+            }
+            cargarLista();
+        } else {
+            mostrarToast("Error: " + (res.mensaje || "No se pudo completar"), "error");
+        }
+
+        })
+        .catch(() => mostrarToast("Error de conexión", "error"));
+    }
+
+    document.getElementById("btnRecargar").addEventListener("click", cargarLista);
+
+
+    document.getElementById("btnCircuitoTodos").addEventListener("click", () => {
+    filtroCircuito = 'todos';
+    actualizarEstiloBotonesCircuitos();
+    aplicarFiltros();
+    if (vistaActual === 'circuito') {
+    generarInformeCircuito();
+    }
+    });
+
+    document.getElementById("btnCircuito1").addEventListener("click", () => {
+    filtroCircuito = 'circuito1';
+    actualizarEstiloBotonesCircuitos();
+    aplicarFiltros();
+    if (vistaActual === 'circuito') {
+    generarInformeCircuito();
+    }
+    });
+
+    // document.getElementById("btnCircuito3").addEventListener("click", () => {
+    // filtroCircuito = 'circuito3';
+    // actualizarEstiloBotonesCircuitos();
+    // aplicarFiltros();
+    // if (vistaActual === 'circuito') {
+    // generarInformeCircuito();
+    // }
+    // });
+
+
+    document.getElementById("btnCircuito7").addEventListener("click", () => {
+    filtroCircuito = 'circuito7';
+    actualizarEstiloBotonesCircuitos();
+    aplicarFiltros();
+    if (vistaActual === 'circuito') {
+    generarInformeCircuito();
+    }
+    });    
+
+    // function actualizarEstiloBotonesCircuitos() {
+    //     const btnTodos = document.getElementById("btnCircuitoTodos");
+    //     const btnC1 = document.getElementById("btnCircuito1");
+    //     const btnC3 = document.getElementById("btnCircuito3");
+    //     const btnC7 = document.getElementById("btnCircuito7");
+
+    //     btnTodos.classList.remove("scale-110", "ring-4", "ring-white");
+    //     btnC1.classList.remove("scale-110", "ring-4", "ring-white");
+    //     btnC3.classList.remove("scale-110", "ring-4", "ring-white");
+    //     btnC7.classList.remove("scale-110", "ring-4", "ring-white");
+
+    //     if (filtroCircuito === 'todos') {
+    //         btnTodos.classList.add("scale-110", "ring-4", "ring-white");
+    //     } else if (filtroCircuito === 'circuito1') {
+    //         btnC1.classList.add("scale-110", "ring-4", "ring-white");
+    //     } else if (filtroCircuito === 'circuito3') {
+    //         btnC3.classList.add("scale-110", "ring-4", "ring-white");
+    //     } else if (filtroCircuito === 'circuito7') {
+    //         btnC7.classList.add("scale-110", "ring-4", "ring-white");
+    //     }
+    // }
+
+
+
+    function actualizarEstiloBotonesCircuitos() {
+
+        const btnTodos = document.getElementById("btnCircuitoTodos");
+        const btnC1 = document.getElementById("btnCircuito1");
+        const btnC7 = document.getElementById("btnCircuito7");
+
+        btnTodos.classList.remove("scale-110", "ring-4", "ring-white");
+        btnC1.classList.remove("scale-110", "ring-4", "ring-white");
+        btnC7.classList.remove("scale-110", "ring-4", "ring-white");
+
+        if (filtroCircuito === 'todos') {
+            btnTodos.classList.add("scale-110", "ring-4", "ring-white");
+        } else if (filtroCircuito === 'circuito1') {
+            btnC1.classList.add("scale-110", "ring-4", "ring-white");
+        } else if (filtroCircuito === 'circuito7') {
+            btnC7.classList.add("scale-110", "ring-4", "ring-white");
+        }
+        
+    }
+
+
+    
+
+
+    let datosOriginales = []; 
+
+    let filtroCircuito = 'todos'; 
+
+
+    // ===== CALENDARIO DE FECHA DE VISITA =====
+
+    function obtenerFechaActual() {
+
+        return new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'America/Argentina/Cordoba',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
+
+    }
+
+    function obtenerFechaMinima() {
+
+        const hoy = obtenerFechaActual();
+
+        return hoy < FECHA_INICIO ? FECHA_INICIO : hoy;
+
+    }
+
+    const calendarioFiltroFecha = flatpickr(
+        document.getElementById('filtroFecha'),
+        {
+            locale: 'es',
+            dateFormat: 'Y-m-d',
+            altInput: true,
+            altFormat: 'd/m/Y',
+
+            minDate: obtenerFechaMinima() > FECHA_FIN
+                ? FECHA_FIN
+                : obtenerFechaMinima(),
+
+            maxDate: FECHA_FIN,
+
+            disableMobile: true,
+            allowInput: false,
+            monthSelectorType: 'static',
+            showMonths: 1,
+
+            disable: [
+                function(fecha) {
+                    return obtenerFechaActual() > FECHA_FIN;
+                }
+            ],
+
+            onReady: function(selectedDates, dateStr, instance) {
+
+                instance.altInput.placeholder = '📅 Seleccione una fecha';
+                instance.altInput.autocomplete = 'off';
+
+                instance.jumpToDate(FECHA_INICIO);
+
+            },
+
+            onOpen: function(selectedDates, dateStr, instance) {
+
+                const fechaMinima = obtenerFechaMinima();
+
+                instance.set(
+                    'minDate',
+                    fechaMinima > FECHA_FIN ? FECHA_FIN : fechaMinima
+                );
+
+                instance.jumpToDate(FECHA_INICIO);
+                instance.redraw();
+
+            }
+        }
+    );
+
+
+    // document.getElementById("filtroDni").addEventListener("input", function(e) {
+    // let valor = e.target.value.replace(/\D/g, ""); 
+    // if (valor.length > 2) valor = valor.slice(0,2) + "-" + valor.slice(2);
+    // if (valor.length > 11) valor = valor.slice(0,11) + "-" + valor.slice(11,12);
+    // e.target.value = valor.toUpperCase();
+    // });
+
+
+    function aplicarFiltros() {
+    const nombre = document.getElementById("filtroNombre").value.trim().toLowerCase();
+    const dni = document.getElementById("filtroDni").value.trim();
+    const fechaInput = document.getElementById("filtroFecha").value; 
+    const dominio = document.getElementById("filtroDominio").value.trim().toUpperCase();
+
+    const filtrados = datosOriginales.filter(row => {
+        const matchNombre = !nombre || row.nombre.toLowerCase().includes(nombre);
+
+        //const matchDni = !dni || row.dni === dni;
+        const matchDni = !dni || String(row.dni || '').includes(dni);
+
+        const matchFecha = !fechaInput || formatoFecha(row.fechaVisita) === fechaInput;
+
+        const matchDominio = !dominio || (row.dominio && row.dominio.toUpperCase().includes(dominio));
+
+
+        const matchCircuito = (filtroCircuito === 'todos') || (row[filtroCircuito] === 'SI');
+
+        let matchActivo = true;
+        if (vistaActual === "activas") {
+            matchActivo = row.activo === true;
+        } else if (vistaActual === "inactivas") {
+            matchActivo = row.activo === false;
+        } else if (vistaActual === "todas") {
+            matchActivo = true; 
+        }
+
+
+        return matchNombre && matchDni && matchFecha && matchDominio && matchActivo && matchCircuito;
+    });
+
+    renderTabla(filtrados);
+    document.getElementById("resultadoCount").textContent = filtrados.length;
+    }
+
+
+
+    function formatoFecha(fechaStr) {
+    if (!fechaStr) return "";
+    const partes = fechaStr.split("/");
+    if (partes.length !== 3) return fechaStr;
+    const [dia, mes, ano] = partes;
+    return `${ano}-${mes.padStart(2, "0")}-${dia.padStart(2, "0")}`;
+    }
+
+
+    function ordenarPorFechaVisita(data) {
+    return data.sort((a, b) => {
+        const [da, ma, aa] = a.fechaVisita.split("/").map(Number);
+        const [db, mb, ab] = b.fechaVisita.split("/").map(Number);
+
+        const fechaA = new Date(aa, ma - 1, da);
+        const fechaB = new Date(ab, mb - 1, db);
+
+        return fechaA - fechaB; 
+    });
+    }
+
+
+
+
+    document.getElementById("btnLimpiarFiltros").addEventListener("click", () => {
+    document.getElementById("filtroNombre").value = "";
+    document.getElementById("filtroDni").value = "";
+    
+    //document.getElementById("filtroFecha").value = "";
+    calendarioFiltroFecha.clear();
+    
+    document.getElementById("filtroDominio").value = "";
+
+    filtroCircuito = 'todos';
+    actualizarEstiloBotonesCircuitos();
+
+    aplicarFiltros(); 
+    });
+
+    ["filtroNombre", "filtroDni", "filtroFecha", "filtroDominio"].forEach(id => {
+    document.getElementById(id).addEventListener("input", aplicarFiltros);
+    document.getElementById(id).addEventListener("change", aplicarFiltros);
+    });
+
+
+    function enviarPorWhatsApp(id, nombre, telefono) {
+    mostrarToast("Generando acreditación...", "success");
+
+    const numero = telefono.replace(/\D/g, "");
+
+    gestorPeticion("whatsapp", {id})
+        .then(res => {
+        if (res.status === "success") {
+            const mensaje = encodeURIComponent(`¡Hola ${nombre}!\n\nTe enviamos tu acreditación oficial para Jesús María ${EDICION_FESTIVAL}.\n\nMunicipalidad de Jesús María`);
+            const url = `https://wa.me/54${numero}?text=${mensaje}%0A%0A${res.pdfUrl}`;
+            window.open(url, "_blank");
+            mostrarToast("¡PDF enviado por WhatsApp!", "success");
+        } else {
+            mostrarToast("Error al generar PDF", "error");
+        }
+        })
+        .catch(() => mostrarToast("Error de conexión", "error"));
+    }
+
+
+
+
+    function enviarPorEmail(id, email, nombre) {
+    mostrarToast("Enviando acreditación por email...", "success");
+    
+    gestorPeticion("enviarEmail", {id,email,nombre})
+        .then(res => {
+        if (res.status === "success") {
+            mostrarToast(`¡Acreditación enviada a ${nombre}!`, "success");
+        } else {
+            mostrarToast("Error al enviar email: " + res.mensaje, "error");
+        }
+        })
+        .catch(() => mostrarToast("Error de conexión al enviar email", "error"));
+    }
+
+
+    let vistaActual = "activas"; 
+
+    const btnActivas      = document.getElementById("btnVerActivas");
+    const btnInactivas    = document.getElementById("btnVerInactivas");
+    const btnTodas        = document.getElementById("btnVerTodas");
+    const btnPorCircuito  = document.getElementById("btnVerPorCircuito");
+
+    function actualizarEstiloBotones() {
+        btnActivas.className     = "px-9 py-5 rounded-2xl font-bold text-xl transition-all duration-300 shadow-xl transform hover:scale-105 bg-[#2f572f] text-white hover:bg-[#3d6b3d]";
+        btnInactivas.className   = "px-9 py-5 rounded-2xl font-bold text-xl transition-all duration-300 shadow-xl transform hover:scale-105 bg-[#9c3840] text-white hover:bg-[#b0464e]";
+        btnTodas.className       = "px-9 py-5 rounded-2xl font-bold text-xl transition-all duration-300 shadow-xl transform hover:scale-105 bg-[#31346b] text-white hover:bg-[#414680]";
+        btnPorCircuito.className = "px-9 py-5 rounded-2xl font-bold text-xl transition-all duration-300 shadow-2xl transform hover:scale-110 bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700";
+
+        if (vistaActual === "activas") {
+            btnActivas.className = "px-11 py-6 rounded-3xl font-extrabold text-2xl transition-all duration-300 shadow-2xl transform scale-125 ring-8 ring-emerald-400 ring-offset-4 ring-offset-white z-10 bg-[#06a303] text-white";
+            btnActivas.style.boxShadow = "0 30px 60px rgba(6, 163, 3, 0.7)";
+        }
+        else if (vistaActual === "inactivas") {
+            btnInactivas.className = "px-11 py-6 rounded-3xl font-extrabold text-2xl transition-all duration-300 shadow-2xl transform scale-125 ring-8 ring-red-500 ring-offset-4 ring-offset-white z-10 bg-[#e30013] text-white";
+            btnInactivas.style.boxShadow = "0 30px 60px rgba(227, 0, 19, 0.7)";
+        }
+        else if (vistaActual === "todas") {
+            btnTodas.className = "px-11 py-6 rounded-3xl font-extrabold text-2xl transition-all duration-300 shadow-2xl transform scale-125 ring-8 ring-blue-500 ring-offset-4 ring-offset-white z-10 bg-[#0510e3] text-white";
+            btnTodas.style.boxShadow = "0 30px 60px rgba(5, 16, 227, 0.8)";
+        }
+        else if (vistaActual === "circuito") {
+            btnPorCircuito.className = "px-12 py-7 rounded-3xl font-extrabold text-3xl transition-all duration-300 shadow-2xl transform scale-135 ring-8 ring-pink-400 ring-offset-4 ring-offset-white z-10 bg-gradient-to-r from-purple-700 to-pink-700 text-white";
+            btnPorCircuito.style.boxShadow = "0 35px 70px rgba(147, 51, 234, 0.7)";
+        }
+
+        actualizarEstiloBotonesCircuitos();
+    }
+
+    btnActivas.addEventListener("click", () => {
+        vistaActual = "activas";
+        actualizarEstiloBotones();
+        volverATablaSiempre();
+        aplicarFiltros();
+    });
+
+    btnInactivas.addEventListener("click", () => {
+        vistaActual = "inactivas";
+        actualizarEstiloBotones();
+        volverATablaSiempre();
+        aplicarFiltros();
+    });
+
+    btnTodas.addEventListener("click", () => {
+        vistaActual = "todas";
+        actualizarEstiloBotones();
+        volverATablaSiempre();
+        aplicarFiltros();
+    });
+
+    btnPorCircuito.addEventListener("click", () => {
+        vistaActual = "circuito";
+        actualizarEstiloBotones();
+        mostrarVistaCircuito();
+    });
+
+    actualizarEstiloBotones();
+    document.getElementById("btnRecargar").addEventListener("click", () => {
+        vistaActual = "activas";
+        actualizarEstiloBotones();
+        volverATablaSiempre();
+    });
+
+
+
+
+    const btnVerPorCircuito = document.getElementById("btnVerPorCircuito");
+    const vistaTabla = document.querySelector(".bg-white.rounded-3xl.shadow-2xl.overflow-hidden"); // contenedor tabla
+    const vistaCircuito = document.getElementById("vistaCircuito");
+    const btnVolverTabla = document.getElementById("btnVolverTabla");
+
+    // const ordenCircuitos = [    
+    //     { key: "circuito7", nombre: "Espacio Jesús María", clase: "verde" },    
+    //     { key: "circuito1", nombre: "Ciudad Festivalera", clase: "violeta" },
+    //     { key: "circuito3", nombre: "Experiencia Jesús María", clase: "naranja" },
+    // ];
+
+
+    const ordenCircuitos = [
+        { key: "circuito7", nombre: "Espacio Jesús María", clase: "verde" },
+        { key: "circuito1", nombre: "Ciudad Festivalera", clase: "violeta" }
+    ];
+
+
+    function mostrarVistaCircuito() {
+        vistaTabla.classList.add("hidden");
+        vistaCircuito.classList.remove("hidden");
+        generarInformeCircuito();
+    }
+
+    function volverATabla() {
+        vistaCircuito.classList.add("hidden");
+        vistaTabla.classList.remove("hidden");
+    }
+
+    function generarInformeCircuito() {
+        const activas = datosOriginales.filter(row => row.activo);
+
+        const porFecha = {};
+        activas.forEach(row => {
+            const fecha = row.fechaVisita;
+            if (!porFecha[fecha]) porFecha[fecha] = [];
+            porFecha[fecha].push(row);
+        });
+
+        const fechasOrdenadas = Object.keys(porFecha).sort((a, b) => {
+            const [da, ma, aa] = a.split("/").map(Number);
+            const [db, mb, ab] = b.split("/").map(Number);
+            return new Date(aa, ma-1, da) - new Date(ab, mb-1, db);
+        });
+
+        let circuitosAMostrar = ordenCircuitos;
+        if (filtroCircuito !== 'todos') {
+            circuitosAMostrar = ordenCircuitos.filter(circ => circ.key === filtroCircuito);
+        }
+
+        let html = "";
+
+        fechasOrdenadas.forEach(fecha => {
+            const registros = porFecha[fecha];
+
+            circuitosAMostrar.forEach(circ => {
+                const participantes = registros.filter(r => r[circ.key] === "SI");
+                if (participantes.length === 0) return;
+
+                let totalPersonas = 0;
+                let listaHtml = "";
+
+                participantes.forEach(p => {
+                    const cantAcomp = parseInt(p.cantidadAcompanantes) || 0;
+                    const personas = cantAcomp + 1; 
+                    totalPersonas += personas;
+
+
+
+                    listaHtml += `
+                        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                            <span class="font-semibold text-gray-800 text-lg">${escGestor(p.nombre)} | <b>Ciudad: ${escGestor(p.localidad)}</b> | Cargo: ${escGestor(p.cargo)}</span>
+                            <span class="font-bold text-2xl text-indigo-700">${cantAcomp}</span>
+                        </div>`;
+                });
+
+                html += `
+                <div class="mb-12 pb-8 border-b-4 border-dashed border-indigo-300">
+                    <div class="flex items-center gap-6 mb-6">
+                        <h3 class="text-3xl font-black text-gray-800">Fecha de visita: ${escGestor(fecha)}</h3>
+                    </div>
+                    <div class="flex items-center gap-6 mb-8">
+                        <span class="badge ${circ.clase} grande">${circ.nombre}</span>
+                        <span class="text-2xl font-bold text-gray-700">Total personas: <span class="text-indigo-700 text-4xl">${totalPersonas}</span></span>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 shadow-inner">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="text-center font-bold text-xl text-gray-600">Acreditado</div>
+                            <div class="text-center font-bold text-xl text-gray-600">Acompañantes</div>
+                        </div>
+                        ${listaHtml}
+                        <div class="text-right mt-6">
+                            <span class="text-2xl font-extrabold text-indigo-800">Total: ${totalPersonas} personas</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+        });
+
+        if (html === "") {
+            html = `<div class="text-center py-20"><p class="text-3xl text-gray-600">No hay acreditaciones activas con circuitos asignados.</p></div>`;
+        }
+
+        document.getElementById("contenidoInforme").innerHTML = html;
+    }
+
+    
+    btnVerPorCircuito.addEventListener("click", mostrarVistaCircuito);
+
+
+    btnVolverTabla.addEventListener("click", () => {
+        vistaActual = "activas";
+        actualizarEstiloBotones();
+        volverATabla();
+    });
+
+    function volverATablaSiempre() {
+        if (!vistaCircuito.classList.contains("hidden")) {
+            volverATabla();
+        }
+    }
+    document.getElementById("btnRecargar").addEventListener("click", volverATablaSiempre);
+    btnVerActivas.addEventListener("click", volverATablaSiempre);
+    btnVerInactivas.addEventListener("click", volverATablaSiempre);
+    btnVerTodas.addEventListener("click", volverATablaSiempre);
+
+
+    // ===== DESACTIVAR AUTOCOMPLETADO =====
+
+    document.querySelectorAll('input').forEach(input => {
+        input.setAttribute('autocomplete', 'off');
+    });
+
+    // ===== SESIÓN DEL GESTOR =====
+    function escGestor(v) { return String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    let tokenGestor=sessionStorage.getItem('gestorToken') || '';
+    let venceGestor=0;
+    const loginGestor=document.getElementById('loginGestor');
+    const panelGestor=document.getElementById('panelGestor');
+    const errorLogin=document.getElementById('errorLoginGestor');
+    document.getElementById('edicionLogin').textContent=EDICION_FESTIVAL;
+    async function gestorPost(data) {
+      const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),cache:'no-store'});
+      if(!r.ok) throw new Error('Error de conexión'); return r.json();
+    }
+    function ocultarGestor(mensaje='') {
+      tokenGestor=''; venceGestor=0; sessionStorage.removeItem('gestorToken');
+      panelGestor.hidden=true; loginGestor.hidden=false; datosOriginales=[];
+      document.getElementById('tablaBody').replaceChildren(); document.getElementById('contenidoInforme').replaceChildren();
+      document.getElementById('modalOverlay').style.display='none'; document.getElementById('modalConfirm').style.display='none';
+      calendarioFiltroFecha.close(); errorLogin.textContent=mensaje;
+    }
+    async function gestorPeticion(action,params={}) {
+      const token=tokenGestor;
+      if(!token) throw new Error('Sin sesión');
+      const r=await gestorPost({...params,action,token});
+      if(token!==tokenGestor) throw new Error('Sesión finalizada');
+      if(r.code==='AUTH_REQUIRED') {ocultarGestor('La sesión finalizó. Ingresá nuevamente.');throw new Error('Sesión vencida');}
+      return r;
+    }
+    function mostrarGestor(vence) { venceGestor=vence; loginGestor.hidden=true; panelGestor.hidden=false; cargarLista(); }
+    document.getElementById('verClaveGestor').onclick=()=>{const c=document.getElementById('claveGestor');c.type=c.type==='password'?'text':'password';};
+    document.getElementById('formLoginGestor').addEventListener('submit',async e=>{
+      e.preventDefault(); const b=document.getElementById('btnLoginGestor'), c=document.getElementById('claveGestor');
+      b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin mr-2"></i>Verificando...';errorLogin.textContent='';
+      try {const r=await gestorPost({action:'loginGestor',usuario:'gestor',clave:c.value});
+        if(r.status!=='success') {errorLogin.textContent=r.mensaje||'Acceso no autorizado';return;}
+        tokenGestor=r.token;sessionStorage.setItem('gestorToken',tokenGestor);mostrarGestor(r.vence);
+      } catch(e){errorLogin.textContent='No se pudo conectar. Intentá nuevamente.';}
+      finally{c.value='';b.disabled=false;b.textContent='Iniciar sesión';}
+    });
+    document.getElementById('btnSalirGestor').onclick=async()=>{
+      const token=tokenGestor; ocultarGestor();
+      try {const r=await gestorPost({action:'logoutGestor',token});if(r.status!=='success' && r.code!=='AUTH_REQUIRED') throw new Error();}catch(e){errorLogin.textContent='Sesión cerrada en este navegador. No se pudo confirmar la revocación en el servidor.';}
+    };
+    setInterval(()=>{if(tokenGestor && venceGestor && Date.now()>=venceGestor) ocultarGestor('La sesión venció. Ingresá nuevamente.');},1000);
+    (async()=>{if(tokenGestor){try{const r=await gestorPeticion('validarSesionGestor');if(r.status==='success') mostrarGestor(r.vence);else ocultarGestor();}catch(e){ocultarGestor('Ingresá nuevamente.');}}})();
+  </script>
+</body>
+</html>
