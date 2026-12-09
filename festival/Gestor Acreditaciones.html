@@ -1,4 +1,4 @@
-<!-- 03122026_1056 -->
+<!-- 09122026_1239 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -984,7 +984,16 @@
     gestorPeticion("whatsapp", {id})
         .then(res => {
         if (res.status === "success") {
-            const mensaje = encodeURIComponent(`¡Hola ${nombre}!\n\nTe enviamos tu acreditación oficial para Jesús María ${EDICION_FESTIVAL}.\n\nMunicipalidad de Jesús María`);
+
+            const textoCircuitos = res.circuitos
+                ? `${res.circuitos.includes(' y ') ? 'Circuitos' : 'Circuito'}: *${res.circuitos}*\n\n`
+                : '';
+
+            const mensaje = encodeURIComponent(
+                `¡Hola ${nombre}!\n\nTe enviamos tu acreditación oficial para Jesús María ${EDICION_FESTIVAL}.\n\n${textoCircuitos}Municipalidad de Jesús María`
+            );
+
+
             const url = `https://wa.me/54${numero}?text=${mensaje}%0A%0A${res.pdfUrl}`;
             window.open(url, "_blank");
             mostrarToast("¡PDF enviado por WhatsApp!", "success");
