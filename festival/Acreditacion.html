@@ -1,4 +1,4 @@
-<!-- 02122026_1030 -->
+<!-- 09122026_1238 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1094,7 +1094,6 @@
     <div class="container">
         <div class="header">
             <div class="logo-container">
-                <!-- <img src="https://raw.githubusercontent.com/gisjesusmaria/web/refs/heads/main/Logos/Logo01ConFondoWide.png" alt="Municipalidad de Jesús María"> -->
                 <img src="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/LogoDef.png" alt="Municipalidad de Jesús María">
             </div>
             
@@ -1228,6 +1227,7 @@
                             </label>
                         </div>
 
+
                     </div>
                 </div>
 
@@ -1286,7 +1286,6 @@
             
             <div class="credential-card" id="credentialCard">
                 <div class="credential-header">
-                    <!-- <img src="https://raw.githubusercontent.com/gisjesusmaria/web/refs/heads/main/Logos/Logo01ConFondoWide.png" alt="Municipalidad" crossorigin="anonymous"> -->
                     <img src="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/LogoDef.png" alt="Municipalidad" crossorigin="anonymous">
                     <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3>
                 </div>
@@ -1366,7 +1365,6 @@
             
             <div class="credential-card" id="consultCredentialCard">
                 <div class="credential-header">
-                    <!-- <img src="https://raw.githubusercontent.com/gisjesusmaria/web/refs/heads/main/Logos/Logo01ConFondoWide.png" alt="Municipalidad" crossorigin="anonymous"> -->
                     <img src="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/LogoDef.png" alt="Municipalidad" crossorigin="anonymous">
                     <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3>
                 </div>
@@ -1399,52 +1397,8 @@
 
         const SCRIPT_URL = "https://acreditacion.gisjesusmaria.workers.dev"
 
-
-        
-
+  
         let currentFormData = null;
-
-
-
-        // // ===== VALIDACIÓN DE NOMBRE COMPLETO =====
-
-        // const nombreInput = document.getElementById('nombre');
-
-        // function validarNombreCompleto() {
-
-        //     const nombre = nombreInput.value.trim().replace(/\s+/g, ' ');
-
-        //     const cantidadLetras = (nombre.match(/\p{L}/gu) || []).length;
-
-        //     const formatoValido = /^[\p{L}\p{M}\s'’-]+$/u.test(nombre);
-
-        //     const valido = cantidadLetras >= 8 && formatoValido;
-
-        //     nombreInput.setCustomValidity(
-        //         valido ? '' : 'Ingrese un nombre válido.'
-        //     );
-
-        //     nombreInput.classList.toggle('input-invalido', !valido);
-
-        //     return valido;
-        // }
-
-        // nombreInput.addEventListener('blur', function() {
-
-        //     this.value = this.value.trim().replace(/\s+/g, ' ');
-
-        //     validarNombreCompleto();
-        // });
-
-        // nombreInput.addEventListener('input', function() {
-        //     validarNombreCompleto();
-        // });
-
-
-
-
-
-        // ===== VALIDACIÓN DE NOMBRES COMPLETOS =====
 
         const nombreInput = document.getElementById('nombre');
 
@@ -1518,8 +1472,6 @@
         }
 
 
-        // ===== DESACTIVAR AUTOCOMPLETADO =====
-
         function desactivarAutocompletado() {
             document.querySelectorAll('input').forEach(input => {
                 input.setAttribute('autocomplete', 'off');
@@ -1528,7 +1480,6 @@
 
         desactivarAutocompletado();
 
-        // Aplicar también a los campos generados dinámicamente
         const observerAutocompletado = new MutationObserver(() => {
             desactivarAutocompletado();
         });
@@ -1542,8 +1493,6 @@
         const noVehiculoCheckbox = document.getElementById('noVehiculo');
         const dominioInput = document.getElementById('dominio');
 
-
-        // ===== VALIDACIÓN DE DOMINIOS VEHICULARES =====
 
         const camposDominio = [
             'dominio',
@@ -1606,7 +1555,7 @@
 
 
         const circuitosCheckboxes = document.querySelectorAll('input[name="circuitos"]');
-        const circuitosContainer = document.querySelector('.checkbox-group'); // opcional, para resaltar todo el bloque
+        const circuitosContainer = document.querySelector('.checkbox-group'); 
 
         function validarCircuitos() {
             const seleccionados = document.querySelectorAll('input[name="circuitos"]:checked').length;
@@ -1645,36 +1594,6 @@
                 window.scrollTo({ top: errorMessage.offsetTop - 100, behavior: 'smooth' }); 
             }
         });        
-
-
-        // function setupdniFormat(id) {
-        //     const input = document.getElementById(id);
-        //     input.addEventListener('input', function() {
-        //         let v = this.value.replace(/\D/g, '');
-        //         if (v.length > 11) v = v.substring(0,11);
-        //         let f = '';
-        //         if (v.length > 0) f = v.substring(0,2);
-        //         if (v.length > 2) f += '-' + v.substring(2,10);
-        //         if (v.length > 10) f += '-' + v.substring(10,11);
-        //         this.value = f;
-        //     });
-        // }
-
-
-        // function setupDniFormat(id) {
-        //     const input = document.getElementById(id);
-        //     input.addEventListener('input', function() {
-        //         this.value = this.value.replace(/\D/g, '').substring(0, 8);
-        //     });
-        // }
-
-
-        // setupDniFormat('dni');
-        // setupDniFormat('dniConsulta');
-
-
-
-
 
 
         document.getElementById('telefono').addEventListener('input', function() {
@@ -1717,8 +1636,6 @@
 
         document.title = `Acreditación Jesús María ${EDICION_FESTIVAL}`;
 
-        // ===== CONTACTO WHATSAPP TURISMO =====
-
         const WHATSAPP_TURISMO = "5493525539014";
 
         const MENSAJE_TURISMO =
@@ -1747,67 +1664,11 @@
         const msjFechaDesdeFestival = fechaEnTexto(FECHA_INICIO);
         const msjFechaHastaFestival = fechaEnTexto(FECHA_FIN);
 
-        //document.getElementById('edicionFestival').textContent = EDICION_FESTIVAL;
         document.querySelectorAll('.edicionFestival').forEach(el => {
             el.textContent = EDICION_FESTIVAL;
         });
 
 
-
-
-        // const fechaVisitaInput = document.getElementById('fechaVisita');
-        // const fechaConsultaInput = document.getElementById('fechaConsulta');
-
-        // const today = new Date().toISOString().split('T')[0];
-
-        // fechaVisitaInput.min = today;       
-        // fechaVisitaInput.max = FECHA_FIN;   
-
-        // fechaConsultaInput.min = today;
-
-
-        // fechaVisitaInput.addEventListener('change', function() {
-        //     const selected = this.value;
-        //     const errorMessage = document.getElementById('errorMessage');
-
-        //     if (selected < today || selected > FECHA_FIN) {
-        //         this.setCustomValidity('Solo se permiten acreditaciones desde hoy hasta el 17 de enero de 2027.');
-        //         errorMessage.textContent = '❌ Las acreditaciones solo se pueden emitir desde hoy hasta el 17 de enero de 2027.';
-        //         errorMessage.classList.add('active');
-        //     } else {
-        //         this.setCustomValidity('');
-        //         if (errorMessage.textContent.includes('enero de 2027')) {
-        //             errorMessage.classList.remove('active');
-        //         }
-        //     }
-
-        // });
-
-        // form.addEventListener('submit', function(e) {
-        //     const selected = fechaVisitaInput.value;
-
-
-        //     if (selected < today || selected > FECHA_FIN) {
-        //         e.preventDefault();
-        //         document.getElementById('errorMessage').textContent =
-        //             '❌ Fecha no permitida. Solo se puede registrar desde hoy hasta el 17 de enero de 2027.';
-        //         document.getElementById('errorMessage').classList.add('active');
-        //         window.scrollTo({ top: document.getElementById('errorMessage').offsetTop - 100, behavior: 'smooth' });
-        //         return;
-        //     }
-
-        // });
-
-
-        // document.getElementById('circuito2').addEventListener('change', function() {
-        //     document.getElementById('subOptions').classList.toggle('active', this.checked);
-        //     if (!this.checked) document.querySelectorAll('input[name="subcircuitos"]').forEach(cb => cb.checked = false);
-        // });
-
-
-
-
-        // ===== CONTROL DE FECHAS DEL FESTIVAL =====
 
         const fechaVisitaInput = document.getElementById('fechaVisita');
         const fechaConsultaInput = document.getElementById('fechaConsulta');
@@ -1826,15 +1687,6 @@
 
             return hoy < FECHA_INICIO ? FECHA_INICIO : hoy;
         }
-
-        // function actualizarCalendarios() {
-        //     fechaVisitaInput.min = obtenerFechaMinima();
-        //     fechaVisitaInput.max = FECHA_FIN;
-
-        //     fechaConsultaInput.min = FECHA_INICIO;
-        //     fechaConsultaInput.max = FECHA_FIN;
-        // }
-
 
 
         let calendarioVisita = null;
@@ -1883,7 +1735,6 @@
 
             const fechaMinima = obtenerFechaMinima();
 
-            // Respaldo si la librería no está disponible
             if (typeof flatpickr !== "function") {
 
                 fechaVisitaInput.min = fechaMinima;
@@ -1962,20 +1813,12 @@
             return true;
         }
 
-        // // Inicialización
-        // actualizarCalendarios();
-        // verificarCierreFestival();
-
-
-        // Inicialización
         if (!verificarCierreFestival()) {
             actualizarCalendarios();
         }
 
-        // Validar al seleccionar una fecha
         fechaVisitaInput.addEventListener('change', validarFechaVisita);
 
-        // Actualizar automáticamente cada minuto
         setInterval(() => {
             if (!verificarCierreFestival()) {
                 actualizarCalendarios();
@@ -2089,12 +1932,6 @@
                 html += `<div class="credential-field"><strong>Acomp. 3 Cargo:</strong><span>${data.ac3Cargo}</span></div>`;
             }
 
-            //info.innerHTML = html;
-
-
-
-            // ===== CIRCUITOS SELECCIONADOS =====
-
             let badgesCircuitos = '';
 
             if (String(data.circuito7).trim().toUpperCase() === 'SI') {
@@ -2139,12 +1976,6 @@
 
 
 
-            // if (!validarNombreCompleto()) {
-            //     nombreInput.reportValidity();
-            //     return;
-            // }
-
-
             if (!validarTodosLosNombres()) {
                 return;
             }
@@ -2153,11 +1984,6 @@
             if (verificarCierreFestival()) {
                 return;
             }
-
-            // if (!validarFechaVisita()) {
-            //     fechaVisitaInput.reportValidity();
-            //     return;
-            // }
 
 
             if (!validarFechaVisita()) {
@@ -2245,11 +2071,6 @@
                 dominio: document.getElementById('dominio').value,
                 fechaVisita: document.getElementById('fechaVisita').value,
                 circuito1: document.getElementById('circuito1').checked ? 'SI' : 'NO',
-                //circuito2: document.getElementById('circuito2').checked ? 'SI' : 'NO',
-                // circuito3: 'NO',
-                // circuito4: 'NO',
-                // circuito5: 'NO',
-                // circuito6: 'NO',
                 cantidadAcompanantes: document.getElementById('cantidadAcompanantes').value || '0',
                 ac1Nombre: document.getElementById('ac1Nombre')?.value || '',
                 ac1Cargo: document.getElementById('ac1Cargo')?.value || '',
@@ -2271,15 +2092,6 @@
             document.getElementById('btnConsultar').style.display = 'none';
 
             try {
-                // await fetch(SCRIPT_URL, {
-                //     method: 'POST',
-                //     mode: 'no-cors',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify(currentFormData)
-                // });
-
-
-
 
                 const respuesta = await fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -2353,9 +2165,6 @@
                 form.style.display = 'block';
 
                 document.getElementById('btnConsultar').style.display = 'block';
-
-                //errorMessage.textContent = 'Error al registrar. Intente nuevamente.';
-
 
                 console.error('Error al registrar acreditación:', err);
 
@@ -2755,7 +2564,6 @@
             const fechaStr = parts[1].trim();
 
 
-            // if (!/^(\d{2}-)?\d{8}-\d$/.test(dni) && !/^\d{11}$/.test(dni.replace(/[^\d]/g,''))) {
             if (!/^\d{7,8}$/.test(dni)) {
                 resultDiv.textContent = 'dni no válido en el QR';
                 resultDiv.style.color = '#c62828';
@@ -2775,8 +2583,6 @@
 
 
             document.getElementById('dniConsulta').value  = dni;
-
-            // document.getElementById('fechaConsulta').value = fechaISO;
 
 
             if (calendarioConsulta) {
