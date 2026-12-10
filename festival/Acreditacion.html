@@ -1,10 +1,10 @@
-<!-- 09122026_1238 -->
+<!-- 10122026_1155 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acreditación Jesús María</title>
+    <title>Registro de Invitados</title>
     <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/favicon.ico">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -458,6 +458,20 @@
             text-align: center;
             margin: 30px 0;
         }
+
+
+        .leyenda-qr {
+            margin: 18px auto 0;
+            max-width: 500px;
+            padding: 0 10px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #444;
+            text-align: center;
+            white-space: pre-line;
+        }
+
 
         #qrcode, #qrcodeConsult {
             display: inline-block !important;
@@ -1098,8 +1112,11 @@
             </div>
             
             <!-- <h1><span class="emoji">🏇</span> Acreditación Jesús María 2027</h1> -->
-            <h1><span class="emoji">🏇</span> Acreditación Jesús María <span class="edicionFestival"></span></h1>
-            <p>Gestión de Gobierno</p>
+            <!-- <h1><span class="emoji">🏇</span> Acreditación Jesús María <span class="edicionFestival"></span></h1> -->
+            <h1><span class="emoji">🏇</span> Registro de Invitados <span class="edicionFestival"></span></h1>
+
+            <!-- <p>Gestión de Gobierno</p> -->
+            <p>Municipalidad de Jesús Maria</p>
         </div>
 
         <section id="closedContainer" class="closed-container">
@@ -1107,15 +1124,23 @@
             <div class="closed-icon">🏇</div>
 
             <div class="closed-badge">
-                ACREDITACIONES FINALIZADAS
+                <!-- ACREDITACIONES FINALIZADAS -->
+                REGISTRO DE INVITADOS FINALIZADO
             </div>
 
-            <h2>Acreditaciones cerradas</h2>
+            <!-- <h2>Acreditaciones cerradas</h2> -->
+            <h2>Registro de invitados cerrado</h2>
 
-            <p class="closed-description">
+            <!-- <p class="closed-description">
                 El período de acreditaciones para esta edición
                 del Festival Nacional de Doma y Folklore ha finalizado.
+            </p> -->
+
+
+            <p class="closed-description">
+                El período de registro de invitados para esta edición ha finalizado.
             </p>
+
 
             <div class="closed-divider"></div>
 
@@ -1138,7 +1163,8 @@
 
         <div class="form-container" id="formContainer">
             <div class="clearfix">
-                <button type="button" class="btn-consult" id="btnConsultar">Consultar Acreditación</button>
+                <!-- <button type="button" class="btn-consult" id="btnConsultar">Consultar Acreditación</button> -->
+                <button type="button" class="btn-consult" id="btnConsultar">Consultar Invitación</button>
             </div>
             
             <div class="error-message" id="errorMessage"></div>
@@ -1270,7 +1296,8 @@
                     <input type="email" id="mail" name="mail" placeholder="ejemplo@correo.com" required>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Registrar Acreditación</button>
+                <!-- <button type="submit" class="btn btn-primary">Registrar Acreditación</button> -->
+                <button type="submit" class="btn btn-primary">Registrar Invitación</button>
             </form>
 
             <div class="loading" id="loading">
@@ -1287,11 +1314,13 @@
             <div class="credential-card" id="credentialCard">
                 <div class="credential-header">
                     <img src="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/LogoDef.png" alt="Municipalidad" crossorigin="anonymous">
-                    <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3>
+                    <!-- <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3> -->
+                    <h3>Registro de Invitados <span class="edicionFestival"></span></h3>
                 </div>
                 <div class="credential-info" id="credentialInfo"></div>
                 <div class="qr-section">
                     <div id="qrcode"></div>
+                    <div class="leyenda-qr"></div>
                 </div>
             </div>
             
@@ -1303,7 +1332,8 @@
         </div>
 
         <div class="consult-container" id="consultContainer">
-            <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Consultar Acreditación</h2>
+            <!-- <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Consultar Acreditación</h2> -->
+            <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Consultar Invitación</h2>
 
             <div style="text-align: center; margin-bottom: 20px;">
 
@@ -1348,29 +1378,34 @@
                     <input type="date" id="fechaConsulta" name="fechaConsulta" required>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Buscar Acreditación</button>
+                <!-- <button type="submit" class="btn btn-primary">Buscar Acreditación</button> -->
+                <button type="submit" class="btn btn-primary">Buscar Invitación</button>
                 <button type="button" class="btn btn-secondary" id="btnVolver" style="margin-top: 10px;">Volver al Formulario</button>
             </form>
 
             <div class="loading" id="loadingConsult">
                 <div class="spinner"></div>
-                <p>Buscando acreditación...</p>
+                <!-- <p>Buscando acreditación...</p> -->
+                <p>Buscando invitación...</p>
             </div>
         </div>
 
         <div class="success-container" id="consultResultContainer">
             
             <div class="success-icon">✅</div>
-            <h2>Acreditación Encontrada</h2>
+            <!-- <h2>Acreditación Encontrada</h2> -->
+            <h2>Invitación Encontrada</h2>
             
             <div class="credential-card" id="consultCredentialCard">
                 <div class="credential-header">
                     <img src="https://raw.githubusercontent.com/modernizacionmjm/web/refs/heads/main/Logos/LogoDef.png" alt="Municipalidad" crossorigin="anonymous">
-                    <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3>
+                    <!-- <h3>Acreditación Jesús María <span class="edicionFestival"></span></h3> -->
+                    <h3>Registro de Invitados <span class="edicionFestival"></span></h3>
                 </div>
                 <div class="credential-info" id="consultCredentialInfo"></div>
                 <div class="qr-section">
                     <div id="qrcodeConsult"></div>
+                    <div class="leyenda-qr"></div>
                 </div>
             </div>
             
@@ -1634,7 +1669,10 @@
 
         const EDICION_FESTIVAL = 2027
 
-        document.title = `Acreditación Jesús María ${EDICION_FESTIVAL}`;
+        const LEYENDA_QR = "Este qr sera solicitado al momento de ingresar al espacio municipal y/o estacionamiento correspondiente.";
+
+        // document.title = `Acreditación Jesús María ${EDICION_FESTIVAL}`;
+        document.title = `Registro de Invitados ${EDICION_FESTIVAL}`;
 
         const WHATSAPP_TURISMO = "5493525539014";
 
@@ -1668,6 +1706,12 @@
             el.textContent = EDICION_FESTIVAL;
         });
 
+
+
+        document.querySelectorAll('.leyenda-qr').forEach(el => {
+            el.textContent = LEYENDA_QR;
+            el.hidden = !LEYENDA_QR.trim();
+        });
 
 
         const fechaVisitaInput = document.getElementById('fechaVisita');
@@ -1789,7 +1833,8 @@
             const selected = fechaVisitaInput.value;
             const fechaMinima = obtenerFechaMinima();
 
-            const mensaje = `Solo se permiten acreditaciones desde el ${fechaEnTexto(fechaMinima)} hasta el ${msjFechaHastaFestival}.`;
+            //const mensaje = `Solo se permiten acreditaciones desde el ${fechaEnTexto(fechaMinima)} hasta el ${msjFechaHastaFestival}.`;
+            const mensaje = `Solo se permiten invitaciones desde el ${fechaEnTexto(fechaMinima)} hasta el ${msjFechaHastaFestival}.`;
 
             if (!selected) {
                 fechaVisitaInput.setCustomValidity('');
@@ -1948,11 +1993,28 @@
                     </div>`;
             }
 
+            // if (badgesCircuitos) {
+            //     html += `
+            //         <div class="credential-circuitos">
+            //             <div class="credential-circuitos-titulo">
+            //                 Circuitos a los que se inscribió
+            //             </div>
+
+            //             <div class="credential-circuitos-badges">
+            //                 ${badgesCircuitos}
+            //             </div>
+            //         </div>`;
+            // }
+
+
+
+
+
             if (badgesCircuitos) {
                 html += `
                     <div class="credential-circuitos">
                         <div class="credential-circuitos-titulo">
-                            Circuitos a los que se inscribió
+                            Experiencias a las que se inscribió
                         </div>
 
                         <div class="credential-circuitos-badges">
@@ -1960,6 +2022,7 @@
                         </div>
                     </div>`;
             }
+
 
             info.innerHTML = html;
 
@@ -2109,11 +2172,12 @@
 
                 if (resultado.success !== true) {
                     throw new Error(
-                        resultado.error || 'No se pudo guardar la acreditación.'
+                        // resultado.error || 'No se pudo guardar la acreditación.'
+                        resultado.error || 'No se pudo guardar la invitación.'
                     );
                 }
 
-                console.log('Acreditación registrada correctamente:', resultado.id);
+                //console.log('Acreditación registrada correctamente:', resultado.id);
 
 
 
@@ -2141,7 +2205,7 @@
                             if (res && res.status === "success") {
 
                                 const notification = document.createElement('div');
-                                notification.textContent = "¡Acreditación enviada a tu correo!";
+                                notification.textContent = "¡Invitación enviada a tu correo!";
                                 notification.style.cssText = `
                                     position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
                                     background: #4CAF50; color: white; padding: 12px 30px;
@@ -2166,10 +2230,10 @@
 
                 document.getElementById('btnConsultar').style.display = 'block';
 
-                console.error('Error al registrar acreditación:', err);
+                console.error('Error al registrar invitación:', err);
 
                 errorMessage.textContent =
-                    '❌ No se pudo confirmar el registro de la acreditación.';
+                    '❌ No se pudo confirmar el registro de la invitación.';
 
                 window.scrollTo({
                     top: 0,
@@ -2222,7 +2286,8 @@
 
                     if (result.data.activo === "1" || result.data.activo === 1) {
 
-                        document.getElementById('consultResultContainer').querySelector('h2').textContent = "Acreditación Activa"; 
+                        // document.getElementById('consultResultContainer').querySelector('h2').textContent = "Acreditación Activa"; 
+                        document.getElementById('consultResultContainer').querySelector('h2').textContent = "Invitación Activa"; 
                         document.getElementById('consultResultContainer').querySelector('.success-icon').textContent = "✅"; 
                         document.getElementById('consultResultContainer').querySelector('.success-icon').style.color = "#4CAF50";
 
@@ -2238,7 +2303,8 @@
 
                     } else {
 
-                        document.getElementById('consultResultContainer').querySelector('h2').textContent = "ACREDITACIÓN INACTIVA";
+                        // document.getElementById('consultResultContainer').querySelector('h2').textContent = "ACREDITACIÓN INACTIVA";
+                        document.getElementById('consultResultContainer').querySelector('h2').textContent = "INVITACIÓN INACTIVA";
                         document.getElementById('consultResultContainer').querySelector('.success-icon').textContent = "❌";
                         document.getElementById('consultResultContainer').querySelector('.success-icon').style.color = "#c62828";
 
@@ -2296,13 +2362,13 @@
 
                 } else {
                     document.getElementById('consultForm').style.display = 'block';
-                    errorMessageConsult.textContent = result.message || 'No se encontró la acreditación.';
+                    errorMessageConsult.textContent = result.message || 'No se encontró la invitación.';
                     errorMessageConsult.classList.add('active');
                 }
             } catch(err) {
                 loadingConsult.classList.remove('active');
                 document.getElementById('consultForm').style.display = 'block';
-                errorMessageConsult.textContent = 'Error al buscar la acreditación.';
+                errorMessageConsult.textContent = 'Error al buscar la invitación.';
                 errorMessageConsult.classList.add('active');
             }
         });
@@ -2455,14 +2521,25 @@
 
 
         
+        // document.getElementById('downloadImage').onclick = () => 
+        //     downloadAsImage('credentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
+        // document.getElementById('downloadPDF').onclick = () => 
+        //     downloadAsPDF('credentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
+        // document.getElementById('downloadImageConsult').onclick = () => 
+        //     downloadAsImage('consultCredentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
+        // document.getElementById('downloadPDFConsult').onclick = () => 
+        //     downloadAsPDF('consultCredentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
+
+
+
         document.getElementById('downloadImage').onclick = () => 
-            downloadAsImage('credentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
+            downloadAsImage('credentialCard', `Invitacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
         document.getElementById('downloadPDF').onclick = () => 
-            downloadAsPDF('credentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
+            downloadAsPDF('credentialCard', `Invitacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
         document.getElementById('downloadImageConsult').onclick = () => 
-            downloadAsImage('consultCredentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
+            downloadAsImage('consultCredentialCard', `Invitacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.png`);
         document.getElementById('downloadPDFConsult').onclick = () => 
-            downloadAsPDF('consultCredentialCard', `Acreditacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
+            downloadAsPDF('consultCredentialCard', `Invitacion_${currentFormData.dni.replace(/[^\w]/g,'_')}.pdf`);
 
 
         
@@ -2554,7 +2631,7 @@
 
             const parts = decodedText.trim().split(',');
             if (parts.length !== 2) {
-                resultDiv.textContent = 'Código QR de acreditación inválido';
+                resultDiv.textContent = 'Código QR de invitación inválido';
                 resultDiv.style.color = '#c62828';
                 playSound('soundError');
                 return;
